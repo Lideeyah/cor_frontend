@@ -1,0 +1,185 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@700&f[]=satoshi@400,500,700,900&display=swap');
+
+:root {
+  /* High Contrast Minimalist Palette */
+  --bg-color: #05080F;
+  --primary: #00FFD1;
+  --text-white: #FFFFFF;
+  --text-dim: #A0ABC0;
+  --card-bg: #101625;
+  --card-border: #1E2D45;
+
+  --safe-width: 420px;
+  --s-gap: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  font-family: 'Satoshi', sans-serif;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Prevent body scroll, handle scroll in container */
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The Core Minimalist Container */
+.cor-app-shell {
+  width: 100%;
+  max-width: var(--safe-width);
+  height: 100vh;
+  max-height: 900px;
+  /* Optional cap for desktop */
+  background: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-left: 1px solid var(--card-border);
+  border-right: 1px solid var(--card-border);
+  box-shadow: 0 0 100px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 480px) {
+  .cor-app-shell {
+    border: none;
+    max-height: 100vh;
+  }
+}
+
+.cor-screen-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 24px 120px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography */
+.text-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.text-subtitle {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  margin-bottom: 32px;
+}
+
+/* Buttons - Definitive visibility */
+.btn-primary {
+  background-color: var(--primary);
+  color: #000;
+  border: none;
+  border-radius: 16px;
+  padding: 20px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.2s;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  padding: 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Selection items */
+.selectable-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+  color: var(--text-white);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.selectable-item.selected {
+  border-color: var(--primary);
+  background: rgba(0, 255, 209, 0.1);
+  color: var(--primary);
+}
+
+/* Inputs */
+.cor-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--card-border);
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 700;
+  padding: 12px 0;
+  width: 100%;
+  outline: none;
+  margin-bottom: 40px;
+}
+
+.cor-input:focus {
+  border-color: var(--primary);
+}
+
+/* Navigation Overlay */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: rgba(5, 8, 15, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.nav-item {
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  gap: 4px;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
